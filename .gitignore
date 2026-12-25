@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+build/
+__pycache__/
+*.pyc
+*.class
+*.jar
+*.jks
+*.keystore
+.DS_Store
+.env*
+local.properties
+reports/
+proof.json
+*-scan.md

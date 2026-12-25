@@ -1,0 +1,15 @@
+repositories { mavenCentral() }
+
+configurations {
+    miner { transitive = false }
+}
+file('dependencies.txt').readLines('UTF-8').findAll { it.trim() }.each {
+    dependencies.add('miner', it.trim())
+}
+
+tasks.register('prepareMiner') {
+    description = 'Resolve the Kotlin parser dependencies into the local Gradle cache.'
+    doLast {
+        println "Resolved ${configurations.miner.files.size()} artifacts."
+    }
+}
